@@ -1,0 +1,1447 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introduzione alla programmazione web in Java con servlet e pagine JSP">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/it-servlets-java-juin-2002/codice-sorgente-dei-programmi.html">
+      
+      
+        <link rel="prev" href="appendici.html">
+      
+      
+        <link rel="next" href="javascript.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>9. Codice sorgente dei programmi - Introduzione alla programmazione web in Java con servlet e pagine JSP</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introduzione alla programmazione web in Java con servlet e pagine JSP";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#9-codice-sorgente-dei-programmi" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introduzione alla programmazione web in Java con servlet e pagine JSP" class="md-header__button md-logo" aria-label="Introduzione alla programmazione web in Java con servlet e pagine JSP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introduzione alla programmazione web in Java con servlet e pagine JSP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              9. Codice sorgente dei programmi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Passa alla modalità scura"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passa alla modalità scura" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Passa alla modalità chiara"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passa alla modalità chiara" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/it-servlets-java-juin-20025" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introduzione alla programmazione web in Java con servlet e pagine JSP" class="md-nav__button md-logo" aria-label="Introduzione alla programmazione web in Java con servlet e pagine JSP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introduzione alla programmazione web in Java con servlet e pagine JSP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/it-servlets-java-juin-20025" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benvenuti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introduzione.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduzione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nozioni-di-base.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Nozioni di base
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introduzione-ai-servlet-java-e-alle-pagine-jsp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Introduzione ai servlet Java e alle pagine JSP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="monitoraggio-della-sessione.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Monitoraggio della sessione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lapplicazione-impots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. L’applicazione IMPOTS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="xml-e-java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. XML e JAVA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="continua.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Continua...
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="appendici.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Appendici
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Codice sorgente dei programmi
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="codice-sorgente-dei-programmi.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Codice sorgente dei programmi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-il-client-generico-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Il client generico TCP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-il-server-tcp-generico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Il server TCP generico
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="javascript.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. JavaScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc14772394" name="toc14772394" class="odt-bookmark-anchor"></span></p>
+<h1 id="9-codice-sorgente-dei-programmi">9. <span style="color: #365f91">Codice sorgente dei programmi</span></h1>
+<p><span id="toc14772395" name="toc14772395" class="odt-bookmark-anchor"></span></p>
+<h2 id="91-il-client-generico-tcp">9.1. <span style="color: #4f81bd">Il client generico TCP</span></h2>
+<p>Molti servizi creati agli albori di Internet funzionano secondo il modello del server di eco studiato in precedenza: gli scambi client-server avvengono tramite lo scambio di righe di testo. Scriveremo un client TCP generico che verrà avviato nel modo seguente: <strong>java cltTCPgenerique server porta</strong></p>
+<p>Questo client TCP si connetterà alla porta <em>port</em> del server <em>serveur</em>. Una volta fatto ciò, creerà due thread:</p>
+<ol>
+  <li>un thread incaricato di leggere i comandi digitati sulla tastiera e di inviarli al server
+  </li>
+  <li>un thread incaricato di leggere le risposte del server e di visualizzarle sullo schermo
+  </li>
+</ol>
+
+<p>Perché due thread? Ogni servizio TCP-IP ha un proprio protocollo specifico e talvolta si verificano le seguenti situazioni:</p>
+<ul>
+  <li>il client deve inviare più righe di testo prima di ricevere una risposta
+  </li>
+  <li>la risposta di un server può contenere più righe di testo
+  </li>
+</ul>
+
+<p>Pertanto, il ciclo che prevede l’invio di una singola riga al server e la ricezione di una singola riga inviata dal server non è sempre adeguato. Creeremo quindi due cicli distinti:</p>
+<ul>
+  <li>un ciclo di lettura dei comandi digitati sulla tastiera da inviare al server. L’utente segnalerà la fine dei comandi con la parola chiave <i>fin</i>.
+  </li>
+  <li>un ciclo di ricezione e visualizzazione delle risposte del server. Si tratterà di un ciclo infinito che verrà interrotto solo dalla chiusura del flusso di rete da parte del server o dall’utente tramite la tastiera, digitando il comando <i>fin</i>.
+  </li>
+</ul>
+
+<p>Per avere questi due cicli separati, abbiamo bisogno di due thread indipendenti. Vediamo un esempio di esecuzione in cui il nostro client TCP generico si connette a un servizio SMTP (SendMail Transfer Protocol). Questo servizio è responsabile dell&#x27;inoltro della posta elettronica ai destinatari. Funziona sulla porta 25 e utilizza un protocollo di comunicazione basato sullo scambio di righe di testo.</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">Dos&gt;java clientTCPgenerique istia.univ-angers.fr 25</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Commandes :</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 220 istia.univ-angers.fr ESMTP Sendmail 8.11.6/8.9.3; Mon, 13 May 2002 08:37:26 +0200</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">help</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 502 5.3.0 Sendmail 8.11.6 -- HELP not implemented</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">mail from: machin@univ-angers.fr</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 250 2.1.0 machin@univ-angers.fr... Sender ok</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">rcpt to: serge.tahe@istia.univ-angers.fr</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 250 2.1.5 serge.tahe@istia.univ-angers.fr... Recipient ok</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">data</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 354 Enter mail, end with &quot;.&quot; on a line by itself</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">Subject: test</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">ligne1</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">ligne2</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">ligne3</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">.</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 250 2.0.0 g4D6bks25951 Message accepted for delivery</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">quit</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 221 2.0.0 istia.univ-angers.fr closing connection</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread de lecture des réponses du serveur]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread d&#x27;envoi des commandes au serveur]</span></span>
+</code></pre></div>
+
+<p>Commentiamo questi scambi client-server:</p>
+<ul>
+  <li>il servizio SMTP invia un messaggio di benvenuto quando un client si connette ad esso:
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;-- 220 istia.univ-angers.fr ESMTP Sendmail 8.11.6/8.9.3; Mon, 13 May 2002 08:37:26 +0200
+</code></pre></div>
+<ul>
+  <li>alcuni servizi dispongono di un comando <i>help </i>che fornisce indicazioni sui comandi utilizzabili con il servizio. In questo caso non è così. I comandi SMTP utilizzati nell&#x27;esempio sono i seguenti:
+    <ul>
+      <li><b>mail from: </b><i>expéditeur</i>, per indicare l’indirizzo e-mail del mittente del messaggio
+      </li>
+      <li><b>rcpt to: </b><i>destinataire</i>, per indicare l’indirizzo e-mail del destinatario del messaggio. Se ci sono più destinatari, il comando <b>rcpt to: </b>va ripetuto tante volte quante necessarie per ciascuno di essi.
+      </li>
+      <li><b>data</b>, che segnala al server SMTP che si sta per inviare il messaggio. Come indicato nella risposta del server, il messaggio è costituito da una sequenza di righe terminata da una riga contenente il solo carattere punto. Un messaggio può avere delle intestazioni separate dal corpo del messaggio da una riga vuota. Nel nostro esempio, abbiamo inserito un oggetto con la parola chiave <b>Subject:</b>
+      </li>
+    </ul>
+  </li>
+  <li>una volta inviato il messaggio, è possibile indicare al server che si è terminato con il comando <b>quit</b>. Il server chiude quindi la connessione di rete. Il thread di lettura può rilevare questo evento e arrestarsi.
+  </li>
+  <li>L’utente digita quindi <b>«fin» </b>sulla tastiera per arrestare anche il thread di lettura dei comandi digitati sulla tastiera.
+  </li>
+</ul>
+
+<p>Se controlliamo la posta ricevuta, troviamo quanto segue (Outlook):</p>
+<p><img src="images/10000000000000DA0000007F3149CEE3.png" width="218" height="127" style="width:5.768cm;height:3.36cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000DA0000007F3149CEE3.png" /></p>
+<p>Si noti che il servizio SMTP non è in grado di rilevare se un mittente sia valido o meno. Pertanto, non ci si può mai fidare del campo <em>from</em> di un messaggio. In questo caso, il mittente <em>machin@univ-angers.fr</em> non esisteva.</p>
+<p>Questo client TCP generico ci permette di individuare il protocollo di comunicazione dei servizi Internet e, partendo da lì, di creare classi specializzate per i client di tali servizi. Scopriamo il protocollo di comunicazione del servizio POP (Post Office Protocol), che consente di recuperare le proprie e-mail archiviate su un server. Funziona sulla porta 110.</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">Dos&gt; java clientTCPgenerique istia.univ-angers.fr 110</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Commandes :</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- +OK Qpopper (version 4.0.3) at istia.univ-angers.fr starting.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">help</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- -ERR Unknown command: &quot;help&quot;.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">user st</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- +OK Password required for st.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">pass monpassword</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- +OK st has 157 visible messages (0 hidden) in 11755927 octets.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">list</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- +OK 157 visible messages (11755927 octets)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 1 892847</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 2 171661</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 156 2843</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- 157 2796</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- .</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">retr 157</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- +OK 2796 octets</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Received: from lagaffe.univ-angers.fr (lagaffe.univ-angers.fr [193.49.144.1])</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--     by istia.univ-angers.fr (8.11.6/8.9.3) with ESMTP id g4D6wZs26600;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--     Mon, 13 May 2002 08:58:35 +0200</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Received: from jaume ([193.49.146.242])</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--     by lagaffe.univ-angers.fr (8.11.1/8.11.2/GeO20000215) with SMTP id g4D6wSd37691;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--     Mon, 13 May 2002 08:58:28 +0200 (CEST)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- ------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- NOC-RENATER2                  Tl.  : 0800 77 47 95</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Fax : (+33) 01 40 78 64 00 ,  Email : noc-r2@cssi.renater.fr</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- ------------------------------------------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- .</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">quit</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- +OK Pop server at istia.univ-angers.fr signing off.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread de lecture des réponses du serveur]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread d&#x27;envoi des commandes au serveur]</span></span>
+</code></pre></div>
+
+<p>I comandi principali sono i seguenti:</p>
+<ul>
+  <li><b>user </b><i>login</i>, dove si inserisce il proprio nome utente sul computer che ospita le nostre e-mail
+  </li>
+  <li><b>pass </b><i>password</i>, dove si inserisce la password associata al login precedente
+  </li>
+  <li><b>list</b>, per ottenere l&#x27;elenco dei messaggi sotto forma di numero e dimensione in byte
+  </li>
+  <li><b>retr </b><i>i</i>, per leggere il messaggio n. i
+  </li>
+  <li><b>quit</b>, per terminare la sessione.
+  </li>
+</ul>
+
+<p>Scopriamo ora il protocollo di comunicazione tra un client e un server Web che solitamente opera sulla porta 80:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-html">
+<span class="odt-code-line"><span class="odt-code-line-content">Dos&gt; java clientTCPgenerique istia.univ-angers.fr 80</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Commandes :</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#ffff00">GET /index.html HTTP/1.0</span><span style="background-color:#ffff00"></span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- HTTP/1.1 200 OK</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Date: Mon, 13 May 2002 07:30:58 GMT</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Server: Apache/1.3.12 (Unix)  (Red Hat/Linux) PHP/3.0.15 mod_perl/1.21</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Last-Modified: Wed, 06 Feb 2002 09:00:58 GMT</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- ETag: &quot;23432-2bf3-3c60f0ca&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Accept-Ranges: bytes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Content-Length: 11251</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Connection: close</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- Content-Type: text/html</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;html&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;head&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;meta http-equiv=&quot;Content-Type&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- content=&quot;text/html; charset=iso-8859-1&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;meta name=&quot;GENERATOR&quot; content=&quot;Microsoft FrontPage Express 2.0&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;title&gt;Bienvenue a l&#x27;ISTIA - Universite d&#x27;Angers&lt;/title&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;/head&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">....</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- face=&quot;Verdana&quot;&gt; - Dernire mise  jour le &lt;b&gt;10 janvier 2002&lt;/b&gt;&lt;/font&gt;&lt;/p&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;/body&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- &lt;/html&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;--</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread de lecture des réponses du serveur]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread d&#x27;envoi des commandes au serveur]</span></span>
+</code></pre></div>
+
+<p>Un client Web invia i propri comandi al server secondo lo schema seguente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>commande1
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>commande2
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>...
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>commanden
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>[ligne vide]
+</code></pre></div>
+<p>Il server Web risponde solo dopo aver ricevuto la riga vuota. Nell&#x27;esempio abbiamo utilizzato un solo comando:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>GET /index.html HTTP/1.0
+</code></pre></div>
+<p>che richiede al server il file URL <strong>/index.html</strong> e indica che sta operando con il protocollo HTTP versione 1.0. La versione più recente di questo protocollo è la 1.1. L&#x27;esempio mostra che il server ha risposto inviando il contenuto del file <em>index.html</em> e poi ha chiuso la connessione, poiché si vede che il thread di lettura delle risposte si è concluso. Prima di inviare il contenuto del file <em>index.html</em>, il server web ha inviato una serie di intestazioni terminata da una riga vuota:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">--</span> <span class="na">HTTP</span><span class="err">/</span><span class="na">1</span><span class="err">.</span><span class="na">1</span> <span class="na">200</span> <span class="na">OK</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Date:</span> <span class="na">Mon</span><span class="err">,</span> <span class="na">13</span> <span class="na">May</span> <span class="na">2002</span> <span class="na">07:30:58</span> <span class="na">GMT</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Server:</span> <span class="na">Apache</span><span class="err">/</span><span class="na">1</span><span class="err">.</span><span class="na">3</span><span class="err">.</span><span class="na">12</span> <span class="err">(</span><span class="na">Unix</span><span class="err">)</span>  <span class="err">(</span><span class="na">Red</span> <span class="na">Hat</span><span class="err">/</span><span class="na">Linux</span><span class="err">)</span> <span class="na">PHP</span><span class="err">/</span><span class="na">3</span><span class="err">.</span><span class="na">0</span><span class="err">.</span><span class="na">15</span> <span class="na">mod_perl</span><span class="err">/</span><span class="na">1</span><span class="err">.</span><span class="na">21</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Last-Modified:</span> <span class="na">Wed</span><span class="err">,</span> <span class="na">06</span> <span class="na">Feb</span> <span class="na">2002</span> <span class="na">09:00:58</span> <span class="na">GMT</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">ETag:</span> <span class="err">&quot;</span><span class="na">23432-2bf3-3c60f0ca</span><span class="err">&quot;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Accept-Ranges:</span> <span class="na">bytes</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Content-Length:</span> <span class="na">11251</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Connection:</span> <span class="na">close</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Content-Type:</span> <span class="na">text</span><span class="err">/</span><span class="na">html</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="err">&lt;</span><span class="na">--</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="err">&lt;</span><span class="na">--</span> <span class="err">&lt;</span><span class="na">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>La riga <em>&lt;html&gt;</em> è la prima riga del file <em>/index.html</em>. Quanto sopra è denominato intestazioni HTTP (HyperText Transfer Protocol). Non entreremo qui nei dettagli di queste intestazioni, ma ricordiamo che il nostro client generico ne consente l’accesso, il che può essere utile per comprenderle. Ad esempio, la prima riga:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&lt;-- HTTP/1.1 200 OK
+</code></pre></div>
+<p>indica che il server Web contattato supporta il protocollo HTTP/1.1 e che ha effettivamente trovato il file richiesto (200 OK), dove 200 è un codice di risposta HTTP. Le righe</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>&lt;-- Content-Length: 11251
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>&lt;-- Connection: close
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>&lt;-- Content-Type: text/html
+</code></pre></div>
+<p>indicano al client che riceverà 11251 byte corrispondenti al testo HTML (HyperText Markup Language) e che, al termine dell’invio, la connessione verrà chiusa.</p>
+<p>Abbiamo quindi un client TCP molto pratico. Senza dubbio fa meno del programma <em>telnet</em> che abbiamo utilizzato in precedenza, ma è stato interessante scriverlo da soli. Il programma del client TCP generico è il seguente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// pacchetti importati</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.*</span><span class="p">;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.*</span><span class="p">;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">clientTCPgenerique</span><span class="p">{</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="c1">// riceve come parametro le caratteristiche di un servizio nella forma</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">     </span><span class="c1">// server porta</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">     </span><span class="c1">// si connette al servizio</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">     </span><span class="c1">// crea un thread per leggere i comandi digitati sulla tastiera</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">     </span><span class="c1">// questi saranno inviati al server</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">     </span><span class="c1">// crea un thread per leggere le risposte del server</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">     </span><span class="c1">// queste verranno visualizzate sullo schermo</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">     </span><span class="c1">// il tutto termina con il comando «fine» digitato sulla tastiera</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">   </span><span class="c1">// variabile di istanza</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Socket</span><span class="w"> </span><span class="n">client</span><span class="p">;</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">){</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">         </span><span class="c1">// sintassi</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">        </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">syntaxe</span><span class="o">=</span><span class="s">&quot;pg serveur port&quot;</span><span class="p">;</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">         </span><span class="c1">// numero di argomenti</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">args</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">            </span><span class="n">erreur</span><span class="p">(</span><span class="n">syntaxe</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">         </span><span class="c1">// si annota il nome del server</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">serveur</span><span class="o">=</span><span class="n">args</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">;</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">         </span><span class="c1">// la porta deve essere un numero intero &gt;0</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">port</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">erreurPort</span><span class="o">=</span><span class="kc">false</span><span class="p">;</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="w">        </span><span class="n">Exception</span><span class="w"> </span><span class="n">E</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a><span class="w">        </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="w">            </span><span class="n">port</span><span class="o">=</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">args</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="w">        </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="w">            </span><span class="n">E</span><span class="o">=</span><span class="n">e</span><span class="p">;</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="w">            </span><span class="n">erreurPort</span><span class="o">=</span><span class="kc">true</span><span class="p">;</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41" href="#__codelineno-6-41"></a><span class="w">        </span><span class="n">erreurPort</span><span class="o">=</span><span class="n">erreurPort</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">&lt;=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-6-42" name="__codelineno-6-42" href="#__codelineno-6-42"></a><span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">erreurPort</span><span class="p">)</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43" href="#__codelineno-6-43"></a><span class="w">            </span><span class="n">erreur</span><span class="p">(</span><span class="n">syntaxe</span><span class="o">+</span><span class="s">&quot;\n&quot;</span><span class="o">+</span><span class="s">&quot;Port incorrect (&quot;</span><span class="o">+</span><span class="n">E</span><span class="o">+</span><span class="s">&quot;)&quot;</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44" href="#__codelineno-6-44"></a>
+<a id="__codelineno-6-45" name="__codelineno-6-45" href="#__codelineno-6-45"></a><span class="w">        </span><span class="n">client</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-6-46" name="__codelineno-6-46" href="#__codelineno-6-46"></a><span class="w">         </span><span class="c1">// potrebbero verificarsi dei problemi</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47" href="#__codelineno-6-47"></a><span class="w">        </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-6-48" name="__codelineno-6-48" href="#__codelineno-6-48"></a><span class="w">             </span><span class="c1">// si effettua la connessione al servizio</span>
+<a id="__codelineno-6-49" name="__codelineno-6-49" href="#__codelineno-6-49"></a><span class="w">            </span><span class="n">client</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Socket</span><span class="p">(</span><span class="n">serveur</span><span class="p">,</span><span class="n">port</span><span class="p">);</span>
+<a id="__codelineno-6-50" name="__codelineno-6-50" href="#__codelineno-6-50"></a><span class="w">        </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-6-51" name="__codelineno-6-51" href="#__codelineno-6-51"></a><span class="w">             </span><span class="c1">// errore</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52" href="#__codelineno-6-52"></a><span class="w">            </span><span class="n">erreur</span><span class="p">(</span><span class="s">&quot;Impossible de se connecter au service (&quot;</span><span class="o">+</span><span class="w"> </span><span class="n">serveur</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53" href="#__codelineno-6-53"></a><span class="w">                </span><span class="o">+</span><span class="s">&quot;,&quot;</span><span class="o">+</span><span class="n">port</span><span class="o">+</span><span class="s">&quot;), erreur : &quot;</span><span class="o">+</span><span class="n">ex</span><span class="p">.</span><span class="na">getMessage</span><span class="p">(),</span><span class="mi">3</span><span class="p">);</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54" href="#__codelineno-6-54"></a><span class="w">             </span><span class="c1">// fine</span>
+<a id="__codelineno-6-55" name="__codelineno-6-55" href="#__codelineno-6-55"></a><span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-6-56" name="__codelineno-6-56" href="#__codelineno-6-56"></a><span class="w">        </span><span class="p">}</span><span class="c1">//catch</span>
+<a id="__codelineno-6-57" name="__codelineno-6-57" href="#__codelineno-6-57"></a>
+<a id="__codelineno-6-58" name="__codelineno-6-58" href="#__codelineno-6-58"></a><span class="w">         </span><span class="c1">// si creano i thread di lettura/scrittura</span>
+<a id="__codelineno-6-59" name="__codelineno-6-59" href="#__codelineno-6-59"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">ClientSend</span><span class="p">(</span><span class="n">client</span><span class="p">).</span><span class="na">start</span><span class="p">();</span>
+<a id="__codelineno-6-60" name="__codelineno-6-60" href="#__codelineno-6-60"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">ClientReceive</span><span class="p">(</span><span class="n">client</span><span class="p">).</span><span class="na">start</span><span class="p">();</span>
+<a id="__codelineno-6-61" name="__codelineno-6-61" href="#__codelineno-6-61"></a>
+<a id="__codelineno-6-62" name="__codelineno-6-62" href="#__codelineno-6-62"></a><span class="w">        </span><span class="c1">// fine thread principale</span>
+<a id="__codelineno-6-63" name="__codelineno-6-63" href="#__codelineno-6-63"></a><span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<a id="__codelineno-6-64" name="__codelineno-6-64" href="#__codelineno-6-64"></a><span class="w">    </span><span class="p">}</span><span class="c1">// main</span>
+<a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a>
+<a id="__codelineno-6-66" name="__codelineno-6-66" href="#__codelineno-6-66"></a><span class="w">     </span><span class="c1">// visualizzazione degli errori</span>
+<a id="__codelineno-6-67" name="__codelineno-6-67" href="#__codelineno-6-67"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">erreur</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">exitCode</span><span class="p">){</span>
+<a id="__codelineno-6-68" name="__codelineno-6-68" href="#__codelineno-6-68"></a><span class="w">         </span><span class="c1">// visualizzazione dell&#39;errore</span>
+<a id="__codelineno-6-69" name="__codelineno-6-69" href="#__codelineno-6-69"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">msg</span><span class="p">);</span>
+<a id="__codelineno-6-70" name="__codelineno-6-70" href="#__codelineno-6-70"></a><span class="w">         </span><span class="c1">// arresto con errore</span>
+<a id="__codelineno-6-71" name="__codelineno-6-71" href="#__codelineno-6-71"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="n">exitCode</span><span class="p">);</span>
+<a id="__codelineno-6-72" name="__codelineno-6-72" href="#__codelineno-6-72"></a><span class="w">    </span><span class="p">}</span><span class="c1">//errore</span>
+<a id="__codelineno-6-73" name="__codelineno-6-73" href="#__codelineno-6-73"></a><span class="p">}</span><span class="c1">//classe  </span>
+<a id="__codelineno-6-74" name="__codelineno-6-74" href="#__codelineno-6-74"></a>
+<a id="__codelineno-6-75" name="__codelineno-6-75" href="#__codelineno-6-75"></a><span class="kd">class</span> <span class="nc">ClientSend</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-76" name="__codelineno-6-76" href="#__codelineno-6-76"></a><span class="w">    </span><span class="c1">// classe incaricata di leggere i comandi digitati sulla tastiera</span>
+<a id="__codelineno-6-77" name="__codelineno-6-77" href="#__codelineno-6-77"></a><span class="w">     </span><span class="c1">// e di inviarli a un server tramite un client TCP passato come parametro</span>
+<a id="__codelineno-6-78" name="__codelineno-6-78" href="#__codelineno-6-78"></a>
+<a id="__codelineno-6-79" name="__codelineno-6-79" href="#__codelineno-6-79"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Socket</span><span class="w"> </span><span class="n">client</span><span class="p">;</span><span class="w">    </span><span class="c1">// il client TCP</span>
+<a id="__codelineno-6-80" name="__codelineno-6-80" href="#__codelineno-6-80"></a>
+<a id="__codelineno-6-81" name="__codelineno-6-81" href="#__codelineno-6-81"></a><span class="w">     </span><span class="c1">// costruttore</span>
+<a id="__codelineno-6-82" name="__codelineno-6-82" href="#__codelineno-6-82"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">ClientSend</span><span class="p">(</span><span class="n">Socket</span><span class="w"> </span><span class="n">client</span><span class="p">){</span>
+<a id="__codelineno-6-83" name="__codelineno-6-83" href="#__codelineno-6-83"></a><span class="w">         </span><span class="c1">// si specifica il client TCP</span>
+<a id="__codelineno-6-84" name="__codelineno-6-84" href="#__codelineno-6-84"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">client</span><span class="o">=</span><span class="n">client</span><span class="p">;</span>
+<a id="__codelineno-6-85" name="__codelineno-6-85" href="#__codelineno-6-85"></a><span class="w">    </span><span class="p">}</span><span class="c1">//costruttore</span>
+<a id="__codelineno-6-86" name="__codelineno-6-86" href="#__codelineno-6-86"></a>
+<a id="__codelineno-6-87" name="__codelineno-6-87" href="#__codelineno-6-87"></a><span class="w">     </span><span class="c1">// metodo Run del thread</span>
+<a id="__codelineno-6-88" name="__codelineno-6-88" href="#__codelineno-6-88"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">(){</span>
+<a id="__codelineno-6-89" name="__codelineno-6-89" href="#__codelineno-6-89"></a>
+<a id="__codelineno-6-90" name="__codelineno-6-90" href="#__codelineno-6-90"></a><span class="w">        </span><span class="c1">// dati locali</span>
+<a id="__codelineno-6-91" name="__codelineno-6-91" href="#__codelineno-6-91"></a><span class="w">        </span><span class="n">PrintWriter</span><span class="w"> </span><span class="n">OUT</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">            </span><span class="c1">// flusso di scrittura di rete</span>
+<a id="__codelineno-6-92" name="__codelineno-6-92" href="#__codelineno-6-92"></a><span class="w">    </span><span class="n">BufferedReader</span><span class="w"> </span><span class="n">IN</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">        </span><span class="c1">// flusso da tastiera</span>
+<a id="__codelineno-6-93" name="__codelineno-6-93" href="#__codelineno-6-93"></a><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">commande</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">            </span><span class="c1">// comando letto dalla tastiera</span>
+<a id="__codelineno-6-94" name="__codelineno-6-94" href="#__codelineno-6-94"></a>
+<a id="__codelineno-6-95" name="__codelineno-6-95" href="#__codelineno-6-95"></a><span class="w">         </span><span class="c1">// gestione degli errori</span>
+<a id="__codelineno-6-96" name="__codelineno-6-96" href="#__codelineno-6-96"></a><span class="w">        </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-6-97" name="__codelineno-6-97" href="#__codelineno-6-97"></a><span class="w">             </span><span class="c1">// creazione del flusso di scrittura di rete</span>
+<a id="__codelineno-6-98" name="__codelineno-6-98" href="#__codelineno-6-98"></a><span class="w">            </span><span class="n">OUT</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">PrintWriter</span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="na">getOutputStream</span><span class="p">(),</span><span class="kc">true</span><span class="p">);</span>
+<a id="__codelineno-6-99" name="__codelineno-6-99" href="#__codelineno-6-99"></a><span class="w">      </span><span class="c1">// creazione del flusso di input da tastiera</span>
+<a id="__codelineno-6-100" name="__codelineno-6-100" href="#__codelineno-6-100"></a><span class="w">      </span><span class="n">IN</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">BufferedReader</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">InputStreamReader</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">));</span>
+<a id="__codelineno-6-101" name="__codelineno-6-101" href="#__codelineno-6-101"></a><span class="w">            </span><span class="c1">// ciclo di immissione e invio dei comandi</span>
+<a id="__codelineno-6-102" name="__codelineno-6-102" href="#__codelineno-6-102"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Commandes : &quot;</span><span class="p">);</span>
+<a id="__codelineno-6-103" name="__codelineno-6-103" href="#__codelineno-6-103"></a><span class="w">            </span><span class="k">while</span><span class="p">(</span><span class="kc">true</span><span class="p">){</span>
+<a id="__codelineno-6-104" name="__codelineno-6-104" href="#__codelineno-6-104"></a><span class="w">                 </span><span class="c1">// lettura del comando digitato sulla tastiera</span>
+<a id="__codelineno-6-105" name="__codelineno-6-105" href="#__codelineno-6-105"></a><span class="w">                </span><span class="n">commande</span><span class="o">=</span><span class="n">IN</span><span class="p">.</span><span class="na">readLine</span><span class="p">().</span><span class="na">trim</span><span class="p">();</span>
+<a id="__codelineno-6-106" name="__codelineno-6-106" href="#__codelineno-6-106"></a><span class="w">                </span><span class="c1">// finito?</span>
+<a id="__codelineno-6-107" name="__codelineno-6-107" href="#__codelineno-6-107"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">commande</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="s">&quot;fin&quot;</span><span class="p">))</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-6-108" name="__codelineno-6-108" href="#__codelineno-6-108"></a><span class="w">                </span><span class="c1">// invio del comando al server</span>
+<a id="__codelineno-6-109" name="__codelineno-6-109" href="#__codelineno-6-109"></a><span class="w">                </span><span class="n">OUT</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">commande</span><span class="p">);</span>
+<a id="__codelineno-6-110" name="__codelineno-6-110" href="#__codelineno-6-110"></a><span class="w">                 </span><span class="c1">// comando successivo</span>
+<a id="__codelineno-6-111" name="__codelineno-6-111" href="#__codelineno-6-111"></a><span class="w">            </span><span class="p">}</span><span class="c1">//while</span>
+<a id="__codelineno-6-112" name="__codelineno-6-112" href="#__codelineno-6-112"></a><span class="w">        </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-6-113" name="__codelineno-6-113" href="#__codelineno-6-113"></a><span class="w">             </span><span class="c1">// errore</span>
+<a id="__codelineno-6-114" name="__codelineno-6-114" href="#__codelineno-6-114"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Envoi : L&#39;erreur suivante s&#39;est produite : &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<a id="__codelineno-6-115" name="__codelineno-6-115" href="#__codelineno-6-115"></a><span class="w">        </span><span class="p">}</span><span class="c1">//catch</span>
+<a id="__codelineno-6-116" name="__codelineno-6-116" href="#__codelineno-6-116"></a><span class="w">         </span><span class="c1">// fine - si chiudono i flussi</span>
+<a id="__codelineno-6-117" name="__codelineno-6-117" href="#__codelineno-6-117"></a><span class="w">        </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-6-118" name="__codelineno-6-118" href="#__codelineno-6-118"></a><span class="w">            </span><span class="n">OUT</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="n">client</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<a id="__codelineno-6-119" name="__codelineno-6-119" href="#__codelineno-6-119"></a><span class="w">        </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-6-120" name="__codelineno-6-120" href="#__codelineno-6-120"></a><span class="w">         </span><span class="c1">// si segnala la fine del thread</span>
+<a id="__codelineno-6-121" name="__codelineno-6-121" href="#__codelineno-6-121"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;[Envoi : fin du thread d&#39;envoi des commandes au serveur]&quot;</span><span class="p">);</span>
+<a id="__codelineno-6-122" name="__codelineno-6-122" href="#__codelineno-6-122"></a><span class="w">    </span><span class="p">}</span><span class="c1">//run</span>
+<a id="__codelineno-6-123" name="__codelineno-6-123" href="#__codelineno-6-123"></a><span class="p">}</span><span class="c1">//classe</span>
+<a id="__codelineno-6-124" name="__codelineno-6-124" href="#__codelineno-6-124"></a>
+<a id="__codelineno-6-125" name="__codelineno-6-125" href="#__codelineno-6-125"></a><span class="kd">class</span> <span class="nc">ClientReceive</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="p">{</span>
+<a id="__codelineno-6-126" name="__codelineno-6-126" href="#__codelineno-6-126"></a><span class="w">    </span><span class="c1">// classe incaricata di leggere le righe di testo destinate a un </span>
+<a id="__codelineno-6-127" name="__codelineno-6-127" href="#__codelineno-6-127"></a><span class="w">     </span><span class="c1">// client TCP passato come parametro</span>
+<a id="__codelineno-6-128" name="__codelineno-6-128" href="#__codelineno-6-128"></a>
+<a id="__codelineno-6-129" name="__codelineno-6-129" href="#__codelineno-6-129"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Socket</span><span class="w"> </span><span class="n">client</span><span class="p">;</span><span class="w">    </span><span class="c1">// il client TCP</span>
+<a id="__codelineno-6-130" name="__codelineno-6-130" href="#__codelineno-6-130"></a>
+<a id="__codelineno-6-131" name="__codelineno-6-131" href="#__codelineno-6-131"></a><span class="w">     </span><span class="c1">// costruttore</span>
+<a id="__codelineno-6-132" name="__codelineno-6-132" href="#__codelineno-6-132"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">ClientReceive</span><span class="p">(</span><span class="n">Socket</span><span class="w"> </span><span class="n">client</span><span class="p">){</span>
+<a id="__codelineno-6-133" name="__codelineno-6-133" href="#__codelineno-6-133"></a><span class="w">         </span><span class="c1">// si registra il client TCP</span>
+<a id="__codelineno-6-134" name="__codelineno-6-134" href="#__codelineno-6-134"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">client</span><span class="o">=</span><span class="n">client</span><span class="p">;</span>
+<a id="__codelineno-6-135" name="__codelineno-6-135" href="#__codelineno-6-135"></a><span class="w">    </span><span class="p">}</span><span class="c1">//costruttore</span>
+<a id="__codelineno-6-136" name="__codelineno-6-136" href="#__codelineno-6-136"></a>
+<a id="__codelineno-6-137" name="__codelineno-6-137" href="#__codelineno-6-137"></a><span class="w">     </span><span class="c1">// metodo Run del thread</span>
+<a id="__codelineno-6-138" name="__codelineno-6-138" href="#__codelineno-6-138"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">(){</span>
+<a id="__codelineno-6-139" name="__codelineno-6-139" href="#__codelineno-6-139"></a>
+<a id="__codelineno-6-140" name="__codelineno-6-140" href="#__codelineno-6-140"></a><span class="w">        </span><span class="c1">// dati locali</span>
+<a id="__codelineno-6-141" name="__codelineno-6-141" href="#__codelineno-6-141"></a><span class="w">        </span><span class="n">BufferedReader</span><span class="w"> </span><span class="n">IN</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">        </span><span class="c1">// flusso di lettura di rete</span>
+<a id="__codelineno-6-142" name="__codelineno-6-142" href="#__codelineno-6-142"></a><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">réponse</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span><span class="w">        </span><span class="c1">// risposta del server</span>
+<a id="__codelineno-6-143" name="__codelineno-6-143" href="#__codelineno-6-143"></a>
+<a id="__codelineno-6-144" name="__codelineno-6-144" href="#__codelineno-6-144"></a><span class="w">         </span><span class="c1">// gestione degli errori</span>
+<a id="__codelineno-6-145" name="__codelineno-6-145" href="#__codelineno-6-145"></a><span class="w">        </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-6-146" name="__codelineno-6-146" href="#__codelineno-6-146"></a><span class="w">             </span><span class="c1">// creazione del flusso di lettura di rete</span>
+<a id="__codelineno-6-147" name="__codelineno-6-147" href="#__codelineno-6-147"></a><span class="w">            </span><span class="n">IN</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">BufferedReader</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">InputStreamReader</span><span class="p">(</span><span class="n">client</span><span class="p">.</span><span class="na">getInputStream</span><span class="p">()));</span>
+<a id="__codelineno-6-148" name="__codelineno-6-148" href="#__codelineno-6-148"></a><span class="w">            </span><span class="c1">// ciclo di lettura delle righe di testo del flusso IN</span>
+<a id="__codelineno-6-149" name="__codelineno-6-149" href="#__codelineno-6-149"></a><span class="w">            </span><span class="k">while</span><span class="p">(</span><span class="kc">true</span><span class="p">){</span>
+<a id="__codelineno-6-150" name="__codelineno-6-150" href="#__codelineno-6-150"></a><span class="w">                 </span><span class="c1">// lettura flusso di rete</span>
+<a id="__codelineno-6-151" name="__codelineno-6-151" href="#__codelineno-6-151"></a><span class="w">                </span><span class="n">réponse</span><span class="o">=</span><span class="n">IN</span><span class="p">.</span><span class="na">readLine</span><span class="p">();</span>
+<a id="__codelineno-6-152" name="__codelineno-6-152" href="#__codelineno-6-152"></a><span class="w">                 </span><span class="c1">// flusso chiuso?</span>
+<a id="__codelineno-6-153" name="__codelineno-6-153" href="#__codelineno-6-153"></a><span class="w">                </span><span class="k">if</span><span class="p">(</span><span class="n">réponse</span><span class="o">==</span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-6-154" name="__codelineno-6-154" href="#__codelineno-6-154"></a><span class="w">                </span><span class="c1">// visualizzazione</span>
+<a id="__codelineno-6-155" name="__codelineno-6-155" href="#__codelineno-6-155"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;&lt;-- &quot;</span><span class="o">+</span><span class="n">réponse</span><span class="p">);</span>
+<a id="__codelineno-6-156" name="__codelineno-6-156" href="#__codelineno-6-156"></a><span class="w">            </span><span class="p">}</span><span class="c1">//while</span>
+<a id="__codelineno-6-157" name="__codelineno-6-157" href="#__codelineno-6-157"></a><span class="w">        </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-6-158" name="__codelineno-6-158" href="#__codelineno-6-158"></a><span class="w">            </span><span class="c1">// errore</span>
+<a id="__codelineno-6-159" name="__codelineno-6-159" href="#__codelineno-6-159"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Réception : L&#39;erreur suivante s&#39;est produite : &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<a id="__codelineno-6-160" name="__codelineno-6-160" href="#__codelineno-6-160"></a><span class="w">        </span><span class="p">}</span><span class="c1">//catch</span>
+<a id="__codelineno-6-161" name="__codelineno-6-161" href="#__codelineno-6-161"></a><span class="w">         </span><span class="c1">// fine - si chiudono i flussi</span>
+<a id="__codelineno-6-162" name="__codelineno-6-162" href="#__codelineno-6-162"></a><span class="w">        </span><span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-6-163" name="__codelineno-6-163" href="#__codelineno-6-163"></a><span class="w">            </span><span class="n">IN</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="n">client</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<a id="__codelineno-6-164" name="__codelineno-6-164" href="#__codelineno-6-164"></a><span class="w">        </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-6-165" name="__codelineno-6-165" href="#__codelineno-6-165"></a><span class="w">         </span><span class="c1">// si segnala la fine del thread</span>
+<a id="__codelineno-6-166" name="__codelineno-6-166" href="#__codelineno-6-166"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;[Réception : fin du thread de lecture des réponses du serveur]&quot;</span><span class="p">);</span>
+<a id="__codelineno-6-167" name="__codelineno-6-167" href="#__codelineno-6-167"></a><span class="w">    </span><span class="p">}</span><span class="c1">//run</span>
+<a id="__codelineno-6-168" name="__codelineno-6-168" href="#__codelineno-6-168"></a><span class="p">}</span><span class="c1">//classe</span>
+</code></pre></div>
+<p><span id="toc14772396" name="toc14772396" class="odt-bookmark-anchor"></span>
+<span id="toc12362964" name="toc12362964" class="odt-bookmark-anchor"></span>
+<span id="toc12361136" name="toc12361136" class="odt-bookmark-anchor"></span>
+<span id="toc9394461" name="toc9394461" class="odt-bookmark-anchor"></span>
+<span id="toc9054120" name="toc9054120" class="odt-bookmark-anchor"></span></p>
+<h2 id="92-il-server-tcp-generico">9.2. <span style="color: #4f81bd">Il server TCP generico</span></h2>
+<p>Ora ci occupiamo di un server</p>
+<ul>
+  <li>che visualizza sullo schermo i comandi inviati dai propri client
+  </li>
+  <li>e invia loro in risposta le righe di testo digitate sulla tastiera da un utente. È quindi quest’ultimo a fungere da server.
+  </li>
+</ul>
+
+<p>Il programma viene avviato con: <strong>java serveurTCPgenerique portEcoute</strong>, dove <em>portEcoute</em> è la porta a cui i client devono connettersi. Il servizio al client sarà gestito da due thread:</p>
+<ul>
+  <li>un thread dedicato esclusivamente alla lettura delle righe di testo inviate dal client
+  </li>
+  <li>un thread dedicato esclusivamente alla lettura delle risposte digitate dall’utente sulla tastiera. Quest’ultimo segnalerà, tramite il comando <b>«fin», </b>la chiusura della connessione con il client.
+  </li>
+</ul>
+
+<p>Il server crea due thread per ogni client. Se ci sono n client, ci saranno 2n thread attivi contemporaneamente. Il server, dal canto suo, non si arresta mai, a meno che l’utente non prema Ctrl-C sulla tastiera. Vediamo alcuni esempi.</p>
+<p>Il server viene avviato sulla porta 100 e si utilizza il client generico per comunicare con esso. La finestra del client è la seguente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>E:\data\serge\MSNET\c#\rete\client tcp generico&gt; java clientTCPgenerique localhost 100
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Commandes :
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>commande 1 du client 1
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>&lt;-- réponse 1 au client 1
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>commande 2 du client 1
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>&lt;-- réponse 2 au client 1
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>fin
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>L&#39;erreur suivante s&#39;est produite : Impossible de lire les données de la connexion de transport.
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>[fin du thread de lecture des réponses du serveur]
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>[fin du thread d&#39;envoi des commandes au serveur]
+</code></pre></div>
+<p>Le righe che iniziano con &lt;-- sono quelle inviate dal server al client, le altre sono quelle inviate dal client al server. La finestra del server è la seguente:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">Dos&gt; <span style="background-color:#ffff00">java serveurTCPgenerique 100</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Serveur générique lancé sur le port 100</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Thread de lecture des réponses du serveur au client 1 lancé</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1 : Thread de lecture des demandes du client 1 lancé</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- commande 1 du client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">réponse 1 au client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1 : &lt;-- commande 2 du client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">réponse 2 au client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1 : [fin du Thread de lecture des demandes du client 1]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du Thread de lecture des réponses du serveur au client 1]</span></span>
+</code></pre></div>
+
+<p>Le righe che iniziano con &lt;-- sono quelle inviate dal client al server. Le righe <em>N:</em> sono quelle inviate dal server al client n. N. Il server sopra indicato è ancora attivo, mentre il client 1 ha terminato l&#x27;operazione. Si avvia un secondo client per lo stesso server:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">Dos&gt; <span style="background-color:#ffff00">java clientTCPgenerique localhost 100</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Commandes :</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">commande 3 du client 2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- réponse 3 au client 2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">L&#x27;erreur suivante s&#x27;est produite : Impossible de lire les données de la connexion de transport.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread de lecture des réponses du serveur]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du thread d&#x27;envoi des commandes au serveur]</span></span>
+</code></pre></div>
+
+<p>La finestra del server appare quindi così:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">Dos&gt; <span style="background-color:#ffff00">java serveurTCPgenerique 100</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Serveur générique lancé sur le port 100</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Thread de lecture des réponses du serveur au client 1 lancé</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1 : Thread de lecture des demandes du client 1 lancé</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- commande 1 du client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">réponse 1 au client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1 : &lt;-- commande 2 du client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">réponse 2 au client 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1 : [fin du Thread de lecture des demandes du client 1]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du Thread de lecture des réponses du serveur au client 1]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Thread de lecture des réponses du serveur au client 2 lancé</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">2 : Thread de lecture des demandes du client 2 lancé</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;-- commande 3 du client 2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">réponse 3 au client 2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">2 : [fin du Thread de lecture des demandes du client 2]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">[fin du Thread de lecture des réponses du serveur au client 2]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">^C</span></span>
+</code></pre></div>
+
+<p>Simuliamo ora un server web avviando il nostro server generico sulla porta 88:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">Dos&gt; <span style="background-color:#ffff00">java serveurTCPgenerique 88</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Serveur générique lancé sur le port 88</span></span>
+</code></pre></div>
+
+<p>Apriamo ora un browser e richiediamo <em>l&#x27;http://localhost:88/exemple.html</em> URL. Il browser si connetterà quindi alla porta <em>88</em> del computer <em>localhost</em> e richiederà la pagina <em>/exemple.html</em>:</p>
+<p><img src="images/1000000000000108000000695B3D3B83.png" width="264" height="105" style="width:6.985cm;height:2.778cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000108000000695B3D3B83.png" /></p>
+<p>Diamo ora un’occhiata alla finestra del nostro server:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">Dos</span><span class="o">&gt;</span><span class="n">java</span> <span class="n">serveurTCPgenerique</span> <span class="mi">88</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">Serveur</span> <span class="n">générique</span> <span class="n">lancé</span> <span class="n">sur</span> <span class="n">le</span> <span class="n">port</span> <span class="mi">88</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">Thread</span> <span class="n">de</span> <span class="n">lecture</span> <span class="n">des</span> <span class="n">réponses</span> <span class="n">du</span> <span class="n">serveur</span> <span class="n">au</span> <span class="n">client</span> <span class="mi">2</span> <span class="n">lancé</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="mi">2</span> <span class="p">:</span> <span class="n">Thread</span> <span class="n">de</span> <span class="n">lecture</span> <span class="n">des</span> <span class="n">demandes</span> <span class="n">du</span> <span class="n">client</span> <span class="mi">2</span> <span class="n">lancé</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="o">&lt;--</span> <span class="n">GET</span> <span class="o">/</span><span class="n">exemple</span><span class="o">.</span><span class="n">html</span> <span class="n">HTTP</span><span class="o">/</span><span class="mf">1.1</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="o">&lt;--</span> <span class="n">Accept</span><span class="p">:</span> <span class="n">image</span><span class="o">/</span><span class="n">gif</span><span class="p">,</span> <span class="n">image</span><span class="o">/</span><span class="n">x</span><span class="o">-</span><span class="n">xbitmap</span><span class="p">,</span> <span class="n">image</span><span class="o">/</span><span class="n">jpeg</span><span class="p">,</span> <span class="n">image</span><span class="o">/</span><span class="n">pjpeg</span><span class="p">,</span> <span class="n">application</span><span class="o">/</span><span class="n">msword</span><span class="p">,</span> <span class="o">*/*</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="o">&lt;--</span> <span class="n">Accept</span><span class="o">-</span><span class="n">Language</span><span class="p">:</span> <span class="n">fr</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="o">&lt;--</span> <span class="n">Accept</span><span class="o">-</span><span class="n">Encoding</span><span class="p">:</span> <span class="n">gzip</span><span class="p">,</span> <span class="n">deflate</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="o">&lt;--</span> <span class="n">User</span><span class="o">-</span><span class="n">Agent</span><span class="p">:</span> <span class="n">Mozilla</span><span class="o">/</span><span class="mf">4.0</span> <span class="p">(</span><span class="n">compatible</span><span class="p">;</span> <span class="n">MSIE</span> <span class="mf">6.0</span><span class="p">;</span> <span class="n">Windows</span> <span class="n">NT</span> <span class="mf">5.0</span><span class="p">;</span> <span class="o">.</span><span class="n">NET</span> <span class="n">CLR</span> <span class="mf">1.0.3705</span><span class="p">;</span> <span class="o">.</span><span class="n">NET</span> <span class="n">CLR</span> <span class="mf">1.0.2</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="mi">914</span><span class="p">)</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="o">&lt;--</span> <span class="n">Host</span><span class="p">:</span> <span class="n">localhost</span><span class="p">:</span><span class="mi">88</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="o">&lt;--</span> <span class="n">Connection</span><span class="p">:</span> <span class="n">Keep</span><span class="o">-</span><span class="n">Alive</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="o">&lt;--</span>
+</code></pre></div>
+<p>Si scoprono così le intestazioni HTTP inviate dal browser. Questo ci permette di scoprire poco a poco il protocollo HTTP. In un esempio precedente, avevamo creato un client Web che inviava solo il comando GET. Era stato sufficiente. Qui vediamo che il browser invia altre informazioni al server. Il loro scopo è indicare al server quale tipo di client ha di fronte. Notiamo inoltre che le intestazioni HTTP terminano con una riga vuota.</p>
+<p>Elaboriamo una risposta per il nostro client. L’utente alla tastiera è in questo caso il vero server e può elaborare una risposta manualmente. Ricordiamo la risposta fornita da un server Web in un esempio precedente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">&lt;</span><span class="nt">--</span> <span class="na">HTTP</span><span class="err">/</span><span class="na">1</span><span class="err">.</span><span class="na">1</span> <span class="na">200</span> <span class="na">OK</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Date:</span> <span class="na">Mon</span><span class="err">,</span> <span class="na">13</span> <span class="na">May</span> <span class="na">2002</span> <span class="na">07:30:58</span> <span class="na">GMT</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Server:</span> <span class="na">Apache</span><span class="err">/</span><span class="na">1</span><span class="err">.</span><span class="na">3</span><span class="err">.</span><span class="na">12</span> <span class="err">(</span><span class="na">Unix</span><span class="err">)</span>  <span class="err">(</span><span class="na">Red</span> <span class="na">Hat</span><span class="err">/</span><span class="na">Linux</span><span class="err">)</span> <span class="na">PHP</span><span class="err">/</span><span class="na">3</span><span class="err">.</span><span class="na">0</span><span class="err">.</span><span class="na">15</span> <span class="na">mod_perl</span><span class="err">/</span><span class="na">1</span><span class="err">.</span><span class="na">21</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Last-Modified:</span> <span class="na">Wed</span><span class="err">,</span> <span class="na">06</span> <span class="na">Feb</span> <span class="na">2002</span> <span class="na">09:00:58</span> <span class="na">GMT</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">ETag:</span> <span class="err">&quot;</span><span class="na">23432-2bf3-3c60f0ca</span><span class="err">&quot;</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Accept-Ranges:</span> <span class="na">bytes</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Content-Length:</span> <span class="na">11251</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Connection:</span> <span class="na">close</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Content-Type:</span> <span class="na">text</span><span class="err">/</span><span class="na">html</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="err">&lt;</span><span class="na">--</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="err">&lt;</span><span class="na">--</span> <span class="err">&lt;</span><span class="na">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Proviamo a dare una risposta analoga:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>...
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">&lt;</span><span class="nt">--</span> <span class="na">Host:</span> <span class="na">localhost:88</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="err">&lt;</span><span class="na">--</span> <span class="na">Connection:</span> <span class="na">Keep-Alive</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="err">&lt;</span><span class="na">--</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="na">2</span> <span class="na">:</span> <span class="na">HTTP</span><span class="err">/</span><span class="na">1</span><span class="err">.</span><span class="na">1</span> <span class="na">200</span> <span class="na">OK</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="na">2</span> <span class="na">:</span> <span class="na">Server:</span> <span class="na">serveur</span> <span class="na">tcp</span> <span class="na">generique</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="na">2</span> <span class="na">:</span> <span class="na">Connection:</span> <span class="na">close</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="na">2</span> <span class="na">:</span> <span class="na">Content-Type:</span> <span class="na">text</span><span class="err">/</span><span class="na">html</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="na">2</span> <span class="na">:</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="na">2</span> <span class="na">:</span> <span class="err">&lt;</span><span class="na">html</span><span class="p">&gt;</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>2 :   <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Serveur generique<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>2 :   <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>2 :     <span class="p">&lt;</span><span class="nt">center</span><span class="p">&gt;</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>2 :       <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Reponse du serveur generique<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>2 :     <span class="p">&lt;/</span><span class="nt">center</span><span class="p">&gt;</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>2 :    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>2 : <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>2 : fin
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>L&#39;erreur suivante s&#39;est produite : Impossible de lire les données de la connexion de transport.
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>[fin du Thread de lecture des demandes du client 2]
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>[fin du Thread de lecture des réponses du serveur au client 2]
+</code></pre></div>
+<p>Le righe che iniziano con <em>2:</em> vengono inviate dal server al client n. 2. Il comando <em>fin</em> chiude la connessione tra il server e il client. Nella nostra risposta ci siamo limitati alle seguenti intestazioni HTTP:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>2 : Server: serveur tcp generique
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>2 : Connection: close
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>2 : Content-Type: text/html
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>2 :
+</code></pre></div>
+<p>Non specifichiamo la dimensione del file che stiamo per inviare (<em>Content-Length</em>), ma ci limitiamo a indicare che chiuderemo la connessione (<em>Connection: close</em>) dopo averlo inviato. Questo è sufficiente per il browser. Quando rileva che la connessione è stata chiusa, il browser capirà che la risposta del server è terminata e visualizzerà la pagina HTML che gli è stata inviata. Quest’ultima è la seguente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>2 : <span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>2 :   <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Serveur generique<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>2 :   <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>2 :     <span class="p">&lt;</span><span class="nt">center</span><span class="p">&gt;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>2 :       <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Reponse du serveur generique<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>2 :     <span class="p">&lt;/</span><span class="nt">center</span><span class="p">&gt;</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>2 :    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>2 : <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>L&#x27;utente chiude quindi la connessione al client digitando il comando <em>fin</em>. Il browser capisce così che la risposta del server è terminata e può quindi visualizzarla:</p>
+<p><img src="images/10000000000002950000008DBC616A81.png" width="661" height="141" style="width:17.489cm;height:3.731cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002950000008DBC616A81.png" /></p>
+<p>Se, come sopra, si esegue <em>il comando View/Source</em> per vedere cosa ha ricevuto il browser, si ottiene:</p>
+<p><img src="images/10000000000001780000009D297D1B44.png" width="376" height="157" style="width:9.948cm;height:4.154cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001780000009D297D1B44.png" /></p>
+<p>ovvero esattamente ciò che è stato inviato dal server generico.</p>
+<p>Il codice del server TCP generico è il seguente:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="o">//</span> <span class="n">pacchetti</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.</span><span class="o">*</span><span class="p">;</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.</span><span class="o">*</span><span class="p">;</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">public</span> <span class="k">class</span><span class="w"> </span><span class="nc">serveurTCPgenerique</span><span class="p">{</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="o">//</span> <span class="n">programma</span> <span class="n">principale</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="n">public</span> <span class="n">static</span> <span class="n">void</span> <span class="n">main</span> <span class="p">(</span><span class="n">String</span><span class="p">[]</span> <span class="n">args</span><span class="p">){</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="o">//</span> <span class="n">riceve</span> <span class="n">le</span> <span class="n">richieste</span> <span class="n">dei</span> <span class="n">client</span> <span class="n">sulla</span> <span class="n">porta</span> <span class="n">di</span> <span class="n">ascolto</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>     <span class="o">//</span> <span class="n">crea</span> <span class="n">un</span> <span class="n">thread</span> <span class="n">per</span> <span class="n">leggere</span> <span class="n">le</span> <span class="n">richieste</span> <span class="k">del</span> <span class="n">client</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>     <span class="o">//</span> <span class="n">queste</span> <span class="n">verranno</span> <span class="n">visualizzate</span> <span class="n">sullo</span> <span class="n">schermo</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>     <span class="o">//</span> <span class="n">crea</span> <span class="n">un</span> <span class="n">thread</span> <span class="n">per</span> <span class="n">leggere</span> <span class="n">i</span> <span class="n">comandi</span> <span class="n">digitati</span> <span class="n">sulla</span> <span class="n">tastiera</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>     <span class="o">//</span> <span class="n">questi</span> <span class="n">saranno</span> <span class="n">inviati</span> <span class="n">come</span> <span class="n">risposta</span> <span class="n">al</span> <span class="n">cliente</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>     <span class="o">//</span> <span class="n">il</span> <span class="n">tutto</span> <span class="n">termina</span> <span class="n">con</span> <span class="n">il</span> <span class="n">comando</span> <span class="err">«</span><span class="n">fine</span><span class="err">»</span> <span class="n">digitato</span> <span class="n">sulla</span> <span class="n">tastiera</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="n">final</span> <span class="n">String</span> <span class="n">syntaxe</span><span class="o">=</span><span class="s2">&quot;Syntaxe : pg port&quot;</span><span class="p">;</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>   <span class="o">//</span> <span class="n">variabile</span> <span class="n">di</span> <span class="n">istanza</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>         <span class="o">//</span> <span class="n">c</span><span class="s1">&#39;è un argomento</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>     <span class="k">if</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">length</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>        <span class="n">erreur</span><span class="p">(</span><span class="n">syntaxe</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>         <span class="o">//</span> <span class="n">la</span> <span class="n">porta</span> <span class="n">deve</span> <span class="n">essere</span> <span class="n">un</span> <span class="n">numero</span> <span class="n">intero</span> <span class="o">&gt;</span><span class="mi">0</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>        <span class="nb">int</span> <span class="n">port</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="n">boolean</span> <span class="n">erreurPort</span><span class="o">=</span><span class="n">false</span><span class="p">;</span>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>        <span class="ne">Exception</span> <span class="n">E</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>        <span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>            <span class="n">port</span><span class="o">=</span><span class="n">Integer</span><span class="o">.</span><span class="n">parseInt</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>        <span class="p">}</span><span class="n">catch</span><span class="p">(</span><span class="ne">Exception</span> <span class="n">e</span><span class="p">){</span>
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>            <span class="n">E</span><span class="o">=</span><span class="n">e</span><span class="p">;</span>
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>            <span class="n">erreurPort</span><span class="o">=</span><span class="n">true</span><span class="p">;</span>
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>        <span class="p">}</span>
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a>        <span class="n">erreurPort</span><span class="o">=</span><span class="n">erreurPort</span> <span class="o">||</span> <span class="n">port</span> <span class="o">&lt;=</span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a>        <span class="k">if</span><span class="p">(</span><span class="n">erreurPort</span><span class="p">)</span>
+<a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a>            <span class="n">erreur</span><span class="p">(</span><span class="n">syntaxe</span><span class="o">+</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">+</span><span class="s2">&quot;Port incorrect (&quot;</span><span class="o">+</span><span class="n">E</span><span class="o">+</span><span class="s2">&quot;)&quot;</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+<a id="__codelineno-13-36" name="__codelineno-13-36" href="#__codelineno-13-36"></a>
+<a id="__codelineno-13-37" name="__codelineno-13-37" href="#__codelineno-13-37"></a>     <span class="o">//</span> <span class="n">si</span> <span class="n">crea</span> <span class="n">il</span> <span class="n">servizio</span> <span class="n">di</span> <span class="n">ascolto</span>
+<a id="__codelineno-13-38" name="__codelineno-13-38" href="#__codelineno-13-38"></a>    <span class="n">ServerSocket</span> <span class="n">ecoute</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>
+<a id="__codelineno-13-39" name="__codelineno-13-39" href="#__codelineno-13-39"></a>    <span class="nb">int</span> <span class="n">nbClients</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>    <span class="o">//</span> <span class="n">numero</span> <span class="n">di</span> <span class="n">client</span> <span class="n">gestiti</span>
+<a id="__codelineno-13-40" name="__codelineno-13-40" href="#__codelineno-13-40"></a>        <span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-13-41" name="__codelineno-13-41" href="#__codelineno-13-41"></a>             <span class="o">//</span> <span class="n">si</span> <span class="n">crea</span> <span class="n">il</span> <span class="n">servizio</span>
+<a id="__codelineno-13-42" name="__codelineno-13-42" href="#__codelineno-13-42"></a>            <span class="n">ecoute</span><span class="o">=</span><span class="n">new</span> <span class="n">ServerSocket</span><span class="p">(</span><span class="n">port</span><span class="p">);</span>
+<a id="__codelineno-13-43" name="__codelineno-13-43" href="#__codelineno-13-43"></a>             <span class="o">//</span> <span class="n">monitoraggio</span>
+<a id="__codelineno-13-44" name="__codelineno-13-44" href="#__codelineno-13-44"></a>            <span class="n">System</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;Serveur générique lancé sur le port &quot;</span> <span class="o">+</span> <span class="n">port</span><span class="p">);</span>
+<a id="__codelineno-13-45" name="__codelineno-13-45" href="#__codelineno-13-45"></a>
+<a id="__codelineno-13-46" name="__codelineno-13-46" href="#__codelineno-13-46"></a>             <span class="o">//</span> <span class="n">ciclo</span> <span class="n">di</span> <span class="n">servizio</span> <span class="n">ai</span> <span class="n">clienti</span>
+<a id="__codelineno-13-47" name="__codelineno-13-47" href="#__codelineno-13-47"></a>            <span class="n">Socket</span> <span class="n">client</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>
+<a id="__codelineno-13-48" name="__codelineno-13-48" href="#__codelineno-13-48"></a>            <span class="k">while</span> <span class="p">(</span><span class="n">true</span><span class="p">){</span> <span class="o">//</span> <span class="n">ciclo</span> <span class="n">infinito</span> <span class="o">-</span> <span class="n">verrà</span> <span class="n">interrotto</span> <span class="n">con</span> <span class="n">Ctrl</span><span class="o">-</span><span class="n">C</span>
+<a id="__codelineno-13-49" name="__codelineno-13-49" href="#__codelineno-13-49"></a>                 <span class="o">//</span> <span class="ow">in</span> <span class="n">attesa</span> <span class="n">di</span> <span class="n">un</span> <span class="n">cliente</span>
+<a id="__codelineno-13-50" name="__codelineno-13-50" href="#__codelineno-13-50"></a>                <span class="n">client</span><span class="o">=</span><span class="n">ecoute</span><span class="o">.</span><span class="n">accept</span><span class="p">();</span>
+<a id="__codelineno-13-51" name="__codelineno-13-51" href="#__codelineno-13-51"></a>
+<a id="__codelineno-13-52" name="__codelineno-13-52" href="#__codelineno-13-52"></a>                 <span class="o">//</span> <span class="n">il</span> <span class="n">servizio</span> <span class="n">è</span> <span class="n">gestito</span> <span class="n">da</span> <span class="n">thread</span> <span class="n">separati</span>
+<a id="__codelineno-13-53" name="__codelineno-13-53" href="#__codelineno-13-53"></a>                <span class="n">nbClients</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-13-54" name="__codelineno-13-54" href="#__codelineno-13-54"></a>
+<a id="__codelineno-13-55" name="__codelineno-13-55" href="#__codelineno-13-55"></a>                 <span class="o">//</span> <span class="n">vengono</span> <span class="n">creati</span> <span class="n">i</span> <span class="n">thread</span> <span class="n">di</span> <span class="n">lettura</span><span class="o">/</span><span class="n">scrittura</span>
+<a id="__codelineno-13-56" name="__codelineno-13-56" href="#__codelineno-13-56"></a>        <span class="n">new</span> <span class="n">ServeurSend</span><span class="p">(</span><span class="n">client</span><span class="p">,</span><span class="n">nbClients</span><span class="p">)</span><span class="o">.</span><span class="n">start</span><span class="p">();</span>
+<a id="__codelineno-13-57" name="__codelineno-13-57" href="#__codelineno-13-57"></a>        <span class="n">new</span> <span class="n">ServeurReceive</span><span class="p">(</span><span class="n">client</span><span class="p">,</span><span class="n">nbClients</span><span class="p">)</span><span class="o">.</span><span class="n">start</span><span class="p">();</span>
+<a id="__codelineno-13-58" name="__codelineno-13-58" href="#__codelineno-13-58"></a>
+<a id="__codelineno-13-59" name="__codelineno-13-59" href="#__codelineno-13-59"></a>                <span class="o">//</span> <span class="n">si</span> <span class="n">torna</span> <span class="n">ad</span> <span class="n">ascoltare</span> <span class="n">le</span> <span class="n">richieste</span>
+<a id="__codelineno-13-60" name="__codelineno-13-60" href="#__codelineno-13-60"></a>            <span class="p">}</span><span class="o">//</span> <span class="n">fine</span> <span class="n">ciclo</span> <span class="k">while</span>
+<a id="__codelineno-13-61" name="__codelineno-13-61" href="#__codelineno-13-61"></a>        <span class="p">}</span><span class="n">catch</span><span class="p">(</span><span class="ne">Exception</span> <span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-13-62" name="__codelineno-13-62" href="#__codelineno-13-62"></a>             <span class="o">//</span> <span class="n">si</span> <span class="n">segnala</span> <span class="n">l</span><span class="s1">&#39;errore</span>
+<a id="__codelineno-13-63" name="__codelineno-13-63" href="#__codelineno-13-63"></a>            <span class="n">erreur</span><span class="p">(</span><span class="s2">&quot;L&#39;erreur suivante s&#39;est produite : &quot;</span> <span class="o">+</span> <span class="n">ex</span><span class="o">.</span><span class="n">getMessage</span><span class="p">(),</span><span class="mi">3</span><span class="p">);</span>
+<a id="__codelineno-13-64" name="__codelineno-13-64" href="#__codelineno-13-64"></a>        <span class="p">}</span><span class="o">//</span><span class="n">catch</span>
+<a id="__codelineno-13-65" name="__codelineno-13-65" href="#__codelineno-13-65"></a>    <span class="p">}</span><span class="o">//</span> <span class="n">fine</span> <span class="n">main</span>
+<a id="__codelineno-13-66" name="__codelineno-13-66" href="#__codelineno-13-66"></a>
+<a id="__codelineno-13-67" name="__codelineno-13-67" href="#__codelineno-13-67"></a>     <span class="o">//</span> <span class="n">visualizzazione</span> <span class="n">degli</span> <span class="n">errori</span>
+<a id="__codelineno-13-68" name="__codelineno-13-68" href="#__codelineno-13-68"></a>    <span class="n">public</span> <span class="n">static</span> <span class="n">void</span> <span class="n">erreur</span><span class="p">(</span><span class="n">String</span> <span class="n">msg</span><span class="p">,</span> <span class="nb">int</span> <span class="n">exitCode</span><span class="p">){</span>
+<a id="__codelineno-13-69" name="__codelineno-13-69" href="#__codelineno-13-69"></a>         <span class="o">//</span> <span class="n">visualizzazione</span> <span class="n">dell</span><span class="s1">&#39;errore</span>
+<a id="__codelineno-13-70" name="__codelineno-13-70" href="#__codelineno-13-70"></a>        <span class="n">System</span><span class="o">.</span><span class="n">err</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="n">msg</span><span class="p">);</span>
+<a id="__codelineno-13-71" name="__codelineno-13-71" href="#__codelineno-13-71"></a>         <span class="o">//</span> <span class="n">arresto</span> <span class="n">con</span> <span class="n">errore</span>
+<a id="__codelineno-13-72" name="__codelineno-13-72" href="#__codelineno-13-72"></a>        <span class="n">System</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">exitCode</span><span class="p">);</span>
+<a id="__codelineno-13-73" name="__codelineno-13-73" href="#__codelineno-13-73"></a>    <span class="p">}</span><span class="o">//</span><span class="n">errore</span>
+<a id="__codelineno-13-74" name="__codelineno-13-74" href="#__codelineno-13-74"></a><span class="p">}</span><span class="o">//</span><span class="n">classe</span>
+<a id="__codelineno-13-75" name="__codelineno-13-75" href="#__codelineno-13-75"></a>
+<a id="__codelineno-13-76" name="__codelineno-13-76" href="#__codelineno-13-76"></a><span class="k">class</span><span class="w"> </span><span class="nc">ServeurSend</span> <span class="n">extends</span> <span class="n">Thread</span><span class="p">{</span>
+<a id="__codelineno-13-77" name="__codelineno-13-77" href="#__codelineno-13-77"></a>    <span class="o">//</span> <span class="n">classe</span> <span class="n">incaricata</span> <span class="n">di</span> <span class="n">leggere</span> <span class="n">le</span> <span class="n">risposte</span> <span class="n">digitate</span> <span class="n">sulla</span> <span class="n">tastiera</span>
+<a id="__codelineno-13-78" name="__codelineno-13-78" href="#__codelineno-13-78"></a>     <span class="o">//</span> <span class="n">e</span> <span class="n">di</span> <span class="n">inviarle</span> <span class="n">a</span> <span class="n">un</span> <span class="n">client</span> <span class="n">tramite</span> <span class="n">un</span> <span class="n">client</span> <span class="n">TCP</span> <span class="n">passato</span> <span class="n">al</span> <span class="n">costruttore</span>
+<a id="__codelineno-13-79" name="__codelineno-13-79" href="#__codelineno-13-79"></a>
+<a id="__codelineno-13-80" name="__codelineno-13-80" href="#__codelineno-13-80"></a>    <span class="n">Socket</span> <span class="n">client</span><span class="p">;</span>    <span class="o">//</span> <span class="n">il</span> <span class="n">client</span> <span class="n">TCP</span>
+<a id="__codelineno-13-81" name="__codelineno-13-81" href="#__codelineno-13-81"></a>    <span class="nb">int</span> <span class="n">numClient</span><span class="p">;</span>        <span class="o">//</span> <span class="n">numero</span> <span class="k">del</span> <span class="n">client</span>
+<a id="__codelineno-13-82" name="__codelineno-13-82" href="#__codelineno-13-82"></a>
+<a id="__codelineno-13-83" name="__codelineno-13-83" href="#__codelineno-13-83"></a>     <span class="o">//</span> <span class="n">costruttore</span>
+<a id="__codelineno-13-84" name="__codelineno-13-84" href="#__codelineno-13-84"></a>    <span class="n">public</span> <span class="n">ServeurSend</span><span class="p">(</span><span class="n">Socket</span> <span class="n">client</span><span class="p">,</span> <span class="nb">int</span> <span class="n">numClient</span><span class="p">){</span>
+<a id="__codelineno-13-85" name="__codelineno-13-85" href="#__codelineno-13-85"></a>         <span class="o">//</span> <span class="n">si</span> <span class="n">annota</span> <span class="n">il</span> <span class="n">client</span> <span class="n">TCP</span>
+<a id="__codelineno-13-86" name="__codelineno-13-86" href="#__codelineno-13-86"></a>        <span class="n">this</span><span class="o">.</span><span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">;</span>
+<a id="__codelineno-13-87" name="__codelineno-13-87" href="#__codelineno-13-87"></a>         <span class="o">//</span> <span class="n">e</span> <span class="n">il</span> <span class="n">relativo</span> <span class="n">n</span><span class="o">.</span>
+<a id="__codelineno-13-88" name="__codelineno-13-88" href="#__codelineno-13-88"></a>        <span class="n">this</span><span class="o">.</span><span class="n">numClient</span><span class="o">=</span><span class="n">numClient</span><span class="p">;</span>
+<a id="__codelineno-13-89" name="__codelineno-13-89" href="#__codelineno-13-89"></a>    <span class="p">}</span><span class="o">//</span><span class="n">produttore</span>
+<a id="__codelineno-13-90" name="__codelineno-13-90" href="#__codelineno-13-90"></a>
+<a id="__codelineno-13-91" name="__codelineno-13-91" href="#__codelineno-13-91"></a>     <span class="o">//</span> <span class="n">metodo</span> <span class="n">Run</span> <span class="k">del</span> <span class="n">thread</span>
+<a id="__codelineno-13-92" name="__codelineno-13-92" href="#__codelineno-13-92"></a>    <span class="n">public</span> <span class="n">void</span> <span class="n">run</span><span class="p">(){</span>
+<a id="__codelineno-13-93" name="__codelineno-13-93" href="#__codelineno-13-93"></a>
+<a id="__codelineno-13-94" name="__codelineno-13-94" href="#__codelineno-13-94"></a>        <span class="o">//</span> <span class="n">dati</span> <span class="n">locali</span>
+<a id="__codelineno-13-95" name="__codelineno-13-95" href="#__codelineno-13-95"></a>        <span class="n">PrintWriter</span> <span class="n">OUT</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>        <span class="o">//</span> <span class="n">flusso</span> <span class="n">di</span> <span class="n">scrittura</span> <span class="n">di</span> <span class="n">rete</span>
+<a id="__codelineno-13-96" name="__codelineno-13-96" href="#__codelineno-13-96"></a>        <span class="n">String</span> <span class="n">réponse</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>        <span class="o">//</span> <span class="n">risposta</span> <span class="n">letta</span> <span class="n">dalla</span> <span class="n">tastiera</span>
+<a id="__codelineno-13-97" name="__codelineno-13-97" href="#__codelineno-13-97"></a>    <span class="n">BufferedReader</span> <span class="n">IN</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>    <span class="o">//</span> <span class="n">flusso</span> <span class="n">da</span> <span class="n">tastiera</span>
+<a id="__codelineno-13-98" name="__codelineno-13-98" href="#__codelineno-13-98"></a>
+<a id="__codelineno-13-99" name="__codelineno-13-99" href="#__codelineno-13-99"></a>        <span class="o">//</span> <span class="n">monitoraggio</span>
+<a id="__codelineno-13-100" name="__codelineno-13-100" href="#__codelineno-13-100"></a>        <span class="n">System</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;Thread de lecture des réponses du serveur au client &quot;</span><span class="o">+</span> <span class="n">numClient</span> <span class="o">+</span> <span class="s2">&quot; lancé&quot;</span><span class="p">);</span>
+<a id="__codelineno-13-101" name="__codelineno-13-101" href="#__codelineno-13-101"></a>         <span class="o">//</span> <span class="n">gestione</span> <span class="n">degli</span> <span class="n">errori</span>
+<a id="__codelineno-13-102" name="__codelineno-13-102" href="#__codelineno-13-102"></a>        <span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-13-103" name="__codelineno-13-103" href="#__codelineno-13-103"></a>             <span class="o">//</span> <span class="n">creazione</span> <span class="k">del</span> <span class="n">flusso</span> <span class="n">di</span> <span class="n">scrittura</span> <span class="n">di</span> <span class="n">rete</span>
+<a id="__codelineno-13-104" name="__codelineno-13-104" href="#__codelineno-13-104"></a>            <span class="n">OUT</span><span class="o">=</span><span class="n">new</span> <span class="n">PrintWriter</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">getOutputStream</span><span class="p">(),</span><span class="n">true</span><span class="p">);</span>
+<a id="__codelineno-13-105" name="__codelineno-13-105" href="#__codelineno-13-105"></a>      <span class="o">//</span> <span class="n">creazione</span> <span class="k">del</span> <span class="n">flusso</span> <span class="n">da</span> <span class="n">tastiera</span>
+<a id="__codelineno-13-106" name="__codelineno-13-106" href="#__codelineno-13-106"></a>      <span class="n">IN</span><span class="o">=</span><span class="n">new</span> <span class="n">BufferedReader</span><span class="p">(</span><span class="n">new</span> <span class="n">InputStreamReader</span><span class="p">(</span><span class="n">System</span><span class="o">.</span><span class="ow">in</span><span class="p">));</span>
+<a id="__codelineno-13-107" name="__codelineno-13-107" href="#__codelineno-13-107"></a>            <span class="o">//</span> <span class="n">ciclo</span> <span class="n">di</span> <span class="n">immissione</span> <span class="n">e</span> <span class="n">invio</span> <span class="n">dei</span> <span class="n">comandi</span>
+<a id="__codelineno-13-108" name="__codelineno-13-108" href="#__codelineno-13-108"></a>            <span class="k">while</span><span class="p">(</span><span class="n">true</span><span class="p">){</span>
+<a id="__codelineno-13-109" name="__codelineno-13-109" href="#__codelineno-13-109"></a>                 <span class="o">//</span> <span class="n">identificazione</span> <span class="k">del</span> <span class="n">cliente</span>
+<a id="__codelineno-13-110" name="__codelineno-13-110" href="#__codelineno-13-110"></a>                <span class="n">System</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="s2">&quot;--&gt; &quot;</span> <span class="o">+</span> <span class="n">numClient</span> <span class="o">+</span> <span class="s2">&quot; : &quot;</span><span class="p">);</span>
+<a id="__codelineno-13-111" name="__codelineno-13-111" href="#__codelineno-13-111"></a>                 <span class="o">//</span> <span class="n">Lettura</span> <span class="n">della</span> <span class="n">risposta</span> <span class="n">digitata</span> <span class="n">sulla</span> <span class="n">tastiera</span>
+<a id="__codelineno-13-112" name="__codelineno-13-112" href="#__codelineno-13-112"></a>                <span class="n">réponse</span><span class="o">=</span><span class="n">IN</span><span class="o">.</span><span class="n">readLine</span><span class="p">()</span><span class="o">.</span><span class="n">trim</span><span class="p">();</span>
+<a id="__codelineno-13-113" name="__codelineno-13-113" href="#__codelineno-13-113"></a>                <span class="o">//</span> <span class="n">finito</span><span class="err">?</span>
+<a id="__codelineno-13-114" name="__codelineno-13-114" href="#__codelineno-13-114"></a>                <span class="k">if</span> <span class="p">(</span><span class="n">réponse</span><span class="o">.</span><span class="n">toLowerCase</span><span class="p">()</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="s2">&quot;fin&quot;</span><span class="p">))</span> <span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-13-115" name="__codelineno-13-115" href="#__codelineno-13-115"></a>                <span class="o">//</span> <span class="n">invio</span> <span class="n">della</span> <span class="n">risposta</span> <span class="n">al</span> <span class="n">server</span>
+<a id="__codelineno-13-116" name="__codelineno-13-116" href="#__codelineno-13-116"></a>                <span class="n">OUT</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="n">réponse</span><span class="p">);</span>
+<a id="__codelineno-13-117" name="__codelineno-13-117" href="#__codelineno-13-117"></a>                 <span class="o">//</span> <span class="n">risposta</span> <span class="n">successiva</span>
+<a id="__codelineno-13-118" name="__codelineno-13-118" href="#__codelineno-13-118"></a>            <span class="p">}</span><span class="o">//</span><span class="k">while</span>
+<a id="__codelineno-13-119" name="__codelineno-13-119" href="#__codelineno-13-119"></a>        <span class="p">}</span><span class="n">catch</span><span class="p">(</span><span class="ne">Exception</span> <span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-13-120" name="__codelineno-13-120" href="#__codelineno-13-120"></a>             <span class="o">//</span> <span class="n">errore</span>
+<a id="__codelineno-13-121" name="__codelineno-13-121" href="#__codelineno-13-121"></a>            <span class="n">System</span><span class="o">.</span><span class="n">err</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;L&#39;erreur suivante s&#39;est produite : &quot;</span> <span class="o">+</span> <span class="n">ex</span><span class="o">.</span><span class="n">getMessage</span><span class="p">());</span>
+<a id="__codelineno-13-122" name="__codelineno-13-122" href="#__codelineno-13-122"></a>        <span class="p">}</span><span class="o">//</span><span class="n">catch</span>
+<a id="__codelineno-13-123" name="__codelineno-13-123" href="#__codelineno-13-123"></a>         <span class="o">//</span> <span class="n">fine</span> <span class="o">-</span> <span class="n">si</span> <span class="n">chiudono</span> <span class="n">i</span> <span class="n">flussi</span>
+<a id="__codelineno-13-124" name="__codelineno-13-124" href="#__codelineno-13-124"></a>        <span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-13-125" name="__codelineno-13-125" href="#__codelineno-13-125"></a>            <span class="n">OUT</span><span class="o">.</span><span class="n">close</span><span class="p">();</span><span class="n">client</span><span class="o">.</span><span class="n">close</span><span class="p">();</span>
+<a id="__codelineno-13-126" name="__codelineno-13-126" href="#__codelineno-13-126"></a>        <span class="p">}</span><span class="n">catch</span><span class="p">(</span><span class="ne">Exception</span> <span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-13-127" name="__codelineno-13-127" href="#__codelineno-13-127"></a>         <span class="o">//</span> <span class="n">si</span> <span class="n">segnala</span> <span class="n">la</span> <span class="n">fine</span> <span class="k">del</span> <span class="n">thread</span>
+<a id="__codelineno-13-128" name="__codelineno-13-128" href="#__codelineno-13-128"></a>        <span class="n">System</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;[fin du Thread de lecture des réponses du serveur au client &quot;</span><span class="o">+</span> <span class="n">numClient</span><span class="o">+</span> <span class="s2">&quot;]&quot;</span><span class="p">);</span>
+<a id="__codelineno-13-129" name="__codelineno-13-129" href="#__codelineno-13-129"></a>    <span class="p">}</span><span class="o">//</span><span class="n">run</span>
+<a id="__codelineno-13-130" name="__codelineno-13-130" href="#__codelineno-13-130"></a><span class="p">}</span><span class="o">//</span><span class="n">classe</span>
+<a id="__codelineno-13-131" name="__codelineno-13-131" href="#__codelineno-13-131"></a>
+<a id="__codelineno-13-132" name="__codelineno-13-132" href="#__codelineno-13-132"></a><span class="k">class</span><span class="w"> </span><span class="nc">ServeurReceive</span> <span class="n">extends</span> <span class="n">Thread</span><span class="p">{</span>
+<a id="__codelineno-13-133" name="__codelineno-13-133" href="#__codelineno-13-133"></a>    <span class="o">//</span> <span class="n">classe</span> <span class="n">incaricata</span> <span class="n">di</span> <span class="n">leggere</span> <span class="n">le</span> <span class="n">righe</span> <span class="n">di</span> <span class="n">testo</span> <span class="n">inviate</span> <span class="n">al</span> <span class="n">server</span> 
+<a id="__codelineno-13-134" name="__codelineno-13-134" href="#__codelineno-13-134"></a>     <span class="o">//</span> <span class="n">tramite</span> <span class="n">un</span> <span class="n">client</span> <span class="n">TCP</span> <span class="n">passato</span> <span class="n">al</span> <span class="n">costruttore</span>
+<a id="__codelineno-13-135" name="__codelineno-13-135" href="#__codelineno-13-135"></a>
+<a id="__codelineno-13-136" name="__codelineno-13-136" href="#__codelineno-13-136"></a>    <span class="n">Socket</span> <span class="n">client</span><span class="p">;</span>    <span class="o">//</span> <span class="n">il</span> <span class="n">client</span> <span class="n">TCP</span>
+<a id="__codelineno-13-137" name="__codelineno-13-137" href="#__codelineno-13-137"></a>    <span class="nb">int</span> <span class="n">numClient</span><span class="p">;</span>        <span class="o">//</span> <span class="n">numero</span> <span class="k">del</span> <span class="n">client</span>
+<a id="__codelineno-13-138" name="__codelineno-13-138" href="#__codelineno-13-138"></a>
+<a id="__codelineno-13-139" name="__codelineno-13-139" href="#__codelineno-13-139"></a>     <span class="o">//</span> <span class="n">costruttore</span>
+<a id="__codelineno-13-140" name="__codelineno-13-140" href="#__codelineno-13-140"></a>    <span class="n">public</span> <span class="n">ServeurReceive</span><span class="p">(</span><span class="n">Socket</span> <span class="n">client</span><span class="p">,</span> <span class="nb">int</span> <span class="n">numClient</span><span class="p">){</span>
+<a id="__codelineno-13-141" name="__codelineno-13-141" href="#__codelineno-13-141"></a>         <span class="o">//</span> <span class="n">si</span> <span class="n">registra</span> <span class="n">il</span> <span class="n">client</span> <span class="n">TCP</span>
+<a id="__codelineno-13-142" name="__codelineno-13-142" href="#__codelineno-13-142"></a>        <span class="n">this</span><span class="o">.</span><span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">;</span>
+<a id="__codelineno-13-143" name="__codelineno-13-143" href="#__codelineno-13-143"></a>         <span class="o">//</span> <span class="n">e</span> <span class="n">il</span> <span class="n">suo</span> <span class="n">n</span><span class="o">.</span>
+<a id="__codelineno-13-144" name="__codelineno-13-144" href="#__codelineno-13-144"></a>        <span class="n">this</span><span class="o">.</span><span class="n">numClient</span><span class="o">=</span><span class="n">numClient</span><span class="p">;</span>
+<a id="__codelineno-13-145" name="__codelineno-13-145" href="#__codelineno-13-145"></a>    <span class="p">}</span><span class="o">//</span><span class="n">produttore</span>
+<a id="__codelineno-13-146" name="__codelineno-13-146" href="#__codelineno-13-146"></a>
+<a id="__codelineno-13-147" name="__codelineno-13-147" href="#__codelineno-13-147"></a>     <span class="o">//</span> <span class="n">metodo</span> <span class="n">Run</span> <span class="k">del</span> <span class="n">thread</span>
+<a id="__codelineno-13-148" name="__codelineno-13-148" href="#__codelineno-13-148"></a>    <span class="n">public</span> <span class="n">void</span> <span class="n">run</span><span class="p">(){</span>
+<a id="__codelineno-13-149" name="__codelineno-13-149" href="#__codelineno-13-149"></a>
+<a id="__codelineno-13-150" name="__codelineno-13-150" href="#__codelineno-13-150"></a>        <span class="o">//</span> <span class="n">dati</span> <span class="n">locali</span>
+<a id="__codelineno-13-151" name="__codelineno-13-151" href="#__codelineno-13-151"></a>        <span class="n">BufferedReader</span> <span class="n">IN</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>        <span class="o">//</span> <span class="n">flusso</span> <span class="n">di</span> <span class="n">lettura</span> <span class="n">di</span> <span class="n">rete</span>
+<a id="__codelineno-13-152" name="__codelineno-13-152" href="#__codelineno-13-152"></a>        <span class="n">String</span> <span class="n">réponse</span><span class="o">=</span><span class="n">null</span><span class="p">;</span>        <span class="o">//</span> <span class="n">risposta</span> <span class="k">del</span> <span class="n">server</span>
+<a id="__codelineno-13-153" name="__codelineno-13-153" href="#__codelineno-13-153"></a>
+<a id="__codelineno-13-154" name="__codelineno-13-154" href="#__codelineno-13-154"></a>         <span class="o">//</span> <span class="n">monitoraggio</span>
+<a id="__codelineno-13-155" name="__codelineno-13-155" href="#__codelineno-13-155"></a>        <span class="n">System</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;Thread de lecture des demandes du client &quot;</span><span class="o">+</span> <span class="n">numClient</span> <span class="o">+</span> <span class="s2">&quot; lancé&quot;</span><span class="p">);</span>
+<a id="__codelineno-13-156" name="__codelineno-13-156" href="#__codelineno-13-156"></a>         <span class="o">//</span> <span class="n">gestione</span> <span class="n">degli</span> <span class="n">errori</span>
+<a id="__codelineno-13-157" name="__codelineno-13-157" href="#__codelineno-13-157"></a>        <span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-13-158" name="__codelineno-13-158" href="#__codelineno-13-158"></a>             <span class="o">//</span> <span class="n">creazione</span> <span class="k">del</span> <span class="n">flusso</span> <span class="n">di</span> <span class="n">lettura</span> <span class="n">di</span> <span class="n">rete</span>
+<a id="__codelineno-13-159" name="__codelineno-13-159" href="#__codelineno-13-159"></a>            <span class="n">IN</span><span class="o">=</span><span class="n">new</span> <span class="n">BufferedReader</span><span class="p">(</span><span class="n">new</span> <span class="n">InputStreamReader</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">getInputStream</span><span class="p">()));</span>
+<a id="__codelineno-13-160" name="__codelineno-13-160" href="#__codelineno-13-160"></a>            <span class="o">//</span> <span class="n">ciclo</span> <span class="n">di</span> <span class="n">lettura</span> <span class="n">delle</span> <span class="n">righe</span> <span class="n">di</span> <span class="n">testo</span> <span class="k">del</span> <span class="n">flusso</span> <span class="n">IN</span>
+<a id="__codelineno-13-161" name="__codelineno-13-161" href="#__codelineno-13-161"></a>            <span class="k">while</span><span class="p">(</span><span class="n">true</span><span class="p">){</span>
+<a id="__codelineno-13-162" name="__codelineno-13-162" href="#__codelineno-13-162"></a>                 <span class="o">//</span> <span class="n">lettura</span> <span class="n">flusso</span> <span class="n">di</span> <span class="n">rete</span>
+<a id="__codelineno-13-163" name="__codelineno-13-163" href="#__codelineno-13-163"></a>                <span class="n">réponse</span><span class="o">=</span><span class="n">IN</span><span class="o">.</span><span class="n">readLine</span><span class="p">();</span>
+<a id="__codelineno-13-164" name="__codelineno-13-164" href="#__codelineno-13-164"></a>                 <span class="o">//</span> <span class="n">flusso</span> <span class="n">chiuso</span><span class="err">?</span>
+<a id="__codelineno-13-165" name="__codelineno-13-165" href="#__codelineno-13-165"></a>                <span class="k">if</span><span class="p">(</span><span class="n">réponse</span><span class="o">==</span><span class="n">null</span><span class="p">)</span> <span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-13-166" name="__codelineno-13-166" href="#__codelineno-13-166"></a>                <span class="o">//</span> <span class="n">visualizzazione</span>
+<a id="__codelineno-13-167" name="__codelineno-13-167" href="#__codelineno-13-167"></a>                <span class="n">System</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;&lt;-- &quot;</span><span class="o">+</span><span class="n">réponse</span><span class="p">);</span>
+<a id="__codelineno-13-168" name="__codelineno-13-168" href="#__codelineno-13-168"></a>            <span class="p">}</span><span class="o">//</span><span class="k">while</span>
+<a id="__codelineno-13-169" name="__codelineno-13-169" href="#__codelineno-13-169"></a>        <span class="p">}</span><span class="n">catch</span><span class="p">(</span><span class="ne">Exception</span> <span class="n">ex</span><span class="p">){</span>
+<a id="__codelineno-13-170" name="__codelineno-13-170" href="#__codelineno-13-170"></a>            <span class="o">//</span> <span class="n">errore</span>
+<a id="__codelineno-13-171" name="__codelineno-13-171" href="#__codelineno-13-171"></a>            <span class="n">System</span><span class="o">.</span><span class="n">err</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;L&#39;erreur suivante s&#39;est produite : &quot;</span> <span class="o">+</span> <span class="n">ex</span><span class="o">.</span><span class="n">getMessage</span><span class="p">());</span>
+<a id="__codelineno-13-172" name="__codelineno-13-172" href="#__codelineno-13-172"></a>        <span class="p">}</span><span class="o">//</span><span class="n">catch</span>
+<a id="__codelineno-13-173" name="__codelineno-13-173" href="#__codelineno-13-173"></a>         <span class="o">//</span> <span class="n">fine</span> <span class="o">-</span> <span class="n">si</span> <span class="n">chiudono</span> <span class="n">i</span> <span class="n">flussi</span>
+<a id="__codelineno-13-174" name="__codelineno-13-174" href="#__codelineno-13-174"></a>        <span class="k">try</span><span class="p">{</span>
+<a id="__codelineno-13-175" name="__codelineno-13-175" href="#__codelineno-13-175"></a>            <span class="n">IN</span><span class="o">.</span><span class="n">close</span><span class="p">();</span><span class="n">client</span><span class="o">.</span><span class="n">close</span><span class="p">();</span>
+<a id="__codelineno-13-176" name="__codelineno-13-176" href="#__codelineno-13-176"></a>        <span class="p">}</span><span class="n">catch</span><span class="p">(</span><span class="ne">Exception</span> <span class="n">ex</span><span class="p">){}</span>
+<a id="__codelineno-13-177" name="__codelineno-13-177" href="#__codelineno-13-177"></a>         <span class="o">//</span> <span class="n">si</span> <span class="n">segnala</span> <span class="n">la</span> <span class="n">fine</span> <span class="k">del</span> <span class="n">thread</span>
+<a id="__codelineno-13-178" name="__codelineno-13-178" href="#__codelineno-13-178"></a>        <span class="n">System</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;[fin du Thread de lecture des demandes du client &quot;</span><span class="o">+</span> <span class="n">numClient</span><span class="o">+</span><span class="s2">&quot;]&quot;</span><span class="p">);</span>
+<a id="__codelineno-13-179" name="__codelineno-13-179" href="#__codelineno-13-179"></a>    <span class="p">}</span><span class="o">//</span><span class="n">run</span>
+<a id="__codelineno-13-180" name="__codelineno-13-180" href="#__codelineno-13-180"></a><span class="p">}</span><span class="o">//</span><span class="n">classe</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Questo tutorial scritto da <strong>Serge Tahé</strong> è reso disponibile al pubblico secondo i termini della
+<em>Creative Commons Attribuzione – Non commerciale –
+Condividi allo stesso modo 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

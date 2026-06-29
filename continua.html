@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -384,14 +386,14 @@
   
   
     <li class="md-nav__item">
-      <a href="monitoraggio-delle-sessioni.html" class="md-nav__link">
+      <a href="monitoraggio-della-sessione.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Monitoraggio delle sessioni
+    4. Monitoraggio della sessione
   
 
     
@@ -411,14 +413,14 @@
   
   
     <li class="md-nav__item">
-      <a href="lapplicazione-per-il-calcolo-delle-imposte.html" class="md-nav__link">
+      <a href="lapplicazione-impots.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. L'applicazione per il calcolo delle imposte
+    5. L’applicazione IMPOTS
   
 
     
@@ -445,7 +447,7 @@
   <span class="md-ellipsis">
     
   
-    6. XML e Java
+    6. XML e JAVA
   
 
     
@@ -529,14 +531,14 @@
   
   
     <li class="md-nav__item">
-      <a href="codice-sorgente-del-programma.html" class="md-nav__link">
+      <a href="codice-sorgente-dei-programmi.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Codice sorgente del programma
+    9. Codice sorgente dei programmi
   
 
     
@@ -594,32 +596,32 @@
 
 
 <h1 id="7-continua">7. <span style="color: #365f91">Continua...</span></h1>
-<p>In questo documento abbiamo fornito informazioni sufficienti per iniziare con la programmazione web in Java. Alcuni argomenti sono stati solo accennati e meritano un approfondimento:</p>
+<p>In questo documento abbiamo fornito informazioni sufficienti per iniziare seriamente a programmare siti web in Java. Alcuni argomenti sono stati solo accennati e meriterebbero un approfondimento:</p>
 <ul>
-  <li><b>XML (eXtended Markup Language), CSS (Cascading Style Sheets) e XSL (eXtended Stylesheet Language)</b>
+  <li>XML (eXtended Markup Language), fogli di stile CSS (Cascading Style Sheets) e XSL (eXtended Stylesheet Language)
   </li>
 </ul>
 
-<p>Abbiamo accennato a questi argomenti, ma c&#x27;è ancora molto da fare. Nel loro insieme, meritano un documento a parte.</p>
+<p>Abbiamo affrontato questi argomenti, ma c’è ancora molto da fare. Questi tre argomenti meriterebbero un opuscolo a sé stante.</p>
 <ul>
   <li>JavaScript
   </li>
 </ul>
 
-<p>Abbiamo utilizzato qua e là alcuni script JavaScript che vengono eseguiti dal browser, senza mai entrare nei dettagli. Ad esempio, non abbiamo mai approfondito il linguaggio JavaScript. A causa della mancanza di spazio e di tempo. Questo linguaggio da solo richiederebbe un libro a sé stante. Abbiamo incluso tre esempi significativi di JavaScript nell&#x27;appendice, sempre senza spiegarli. Tuttavia, sono comprensibili semplicemente leggendo i loro commenti e possono servire da esempi.</p>
+<p>Abbiamo utilizzato qua e là alcuni script JavaScript eseguiti dal browser senza mai soffermarci troppo su di essi. Ad esempio, non siamo mai entrati nei dettagli del linguaggio JavaScript, per mancanza di spazio e di tempo. Anche questo linguaggio potrebbe richiedere un libro a sé stante. Abbiamo aggiunto in appendice tre esempi significativi in JavaScript, anche in questo caso senza spiegarli. Tuttavia, sono comprensibili semplicemente leggendo i relativi commenti e possono servire da esempi.</p>
 <ul>
   <li>JavaBeans, tag JSP
   </li>
 </ul>
 
-<p>Abbiamo mostrato come separare il codice Java e il codice HTML in un&#x27;applicazione web. Il codice Java è raggruppato in uno o più servlet, mentre il codice HTML in una o più pagine JSP. Tuttavia, nei nostri esempi, spesso rimanevano alcune righe di codice Java nelle pagine JSP. Possiamo migliorare questo aspetto utilizzando componenti chiamati <strong>JavaBeans</strong> e tag JSP predefiniti, oppure tag creati dall&#x27;utente ( —nelle pagine JSP. Questo aspetto delle pagine JSP non è essenziale (ne abbiamo fatto a meno senza problemi nei nostri esempi realistici), ma è comunque utile da conoscere.</p>
+<p>Abbiamo mostrato come è possibile separare il codice Java e il codice HTML in un’applicazione web. Il codice Java è raggruppato in uno o più servlet e il codice HTML in una o più pagine JSP. Tuttavia, nei nostri esempi, spesso rimanevano alcune righe di codice Java nelle pagine JSP. È possibile migliorare la situazione utilizzando nelle pagine JSP componenti denominati <strong>Java bean</strong> e tag JSP predefiniti o da creare autonomamente  (estensioni di tag). Questo aspetto delle pagine JSP non è indispensabile (ne abbiamo fatto a meno nei nostri esempi, che sono realistici), ma è comunque utile conoscerlo.</p>
 <ul>
   <li>Enterprise Java Beans (EJB)
   </li>
 </ul>
 
-<p>Gli EJB sono componenti forniti dai container in cui vengono eseguiti i servlet e le pagine JSP. Forniscono servizi &quot;di sistema&quot; che evitano allo sviluppatore un lavoro di sviluppo lungo e difficile. I servizi forniti dagli EJB possono coprire le seguenti aree: transazioni, sicurezza, pooling delle connessioni al database, ...</p>
-<p>Tutti questi argomenti, non trattati in questa sede, sono trattati in modo eccellente nel libro &quot;J2EE Programming&quot; pubblicato da WROX e distribuito da Eyrolles.</p>
+<p>I EJB sono componenti forniti dai container in cui vengono eseguiti i servlet e le pagine JSP. Forniscono servizi &quot;di sistema&quot; che evitano allo sviluppatore lunghi e complessi lavori di sviluppo. I servizi forniti dagli Enterprise Java Beans possono riguardare i seguenti ambiti: transazioni, sicurezza, pooling delle connessioni ai database, ...</p>
+<p>Tutti questi argomenti, non approfonditi in questa sede, sono trattati in modo eccellente nel libro «Programmazione J2EE», edito da WROX e distribuito da Eyrolles.</p>
 
 
 
